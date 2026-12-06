@@ -1,0 +1,24 @@
+server:
+  port: 8080
+  mode: release
+database:
+  host: postgres
+  port: 5432
+  dbname: netorchestrator
+  user: netorchestrator
+  password: "password"
+  sslmode: disable
+  max_connections: 25
+  max_idle_connections: 5
+redis:
+  host: redis
+  port: 6379
+  db: 0
+  password: ""
+security:
+  jwt_secret: "demo-only-secret-change-me"
+  api_rate_limit: 1000
+  enable_cors: true
+openai:
+  api_key: ""
+  enabled: false

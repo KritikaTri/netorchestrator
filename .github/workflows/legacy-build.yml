@@ -25,3 +25,15 @@ jobs:
           node-version: '20'
       - run: npm ci --legacy-peer-deps || npm install --legacy-peer-deps
       - run: CI=false npm run build
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose -f docker-compose.demo.yml up -d --build
+      - run: |
+          for i in $(seq 1 30); do curl -fs localhost:8080/health && break; sleep 3; done
+          curl -fs localhost:8080/health
+          curl -fs -X POST localhost:8080/api/v1/auth/login -H 'Content-Type: application/json' -d '{"username":"admin","password":"admin123"}' | head -c 300
+          curl -fsI localhost:3000 | head -1
+      - if: failure()
+        run: docker compose -f docker-compose.demo.yml logs --tail=60

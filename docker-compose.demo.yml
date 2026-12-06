@@ -1,0 +1,31 @@
+# One-command demo of the original NetOrchestrator dashboard:
+#   docker compose -f docker-compose.demo.yml up --build
+# Dashboard: http://localhost:3000   API: http://localhost:8080   login: admin / admin123
+# On a VM, set API_URL/WS_URL to the VM's public address before building.
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: netorchestrator
+      POSTGRES_USER: netorchestrator
+      POSTGRES_PASSWORD: password
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U netorchestrator"]
+      interval: 3s
+      retries: 20
+  redis:
+    image: redis:7-alpine
+  backend:
+    build: { context: ., dockerfile: demo/Dockerfile.backend }
+    depends_on:
+      postgres: { condition: service_healthy }
+      redis: { condition: service_started }
+    ports: ["8080:8080"]
+  frontend:
+    build:
+      context: .
+      dockerfile: demo/Dockerfile.frontend
+      args:
+        API_URL: ${API_URL:-http://localhost:8080}
+        WS_URL: ${WS_URL:-ws://localhost:8080/ws}
+    ports: ["3000:80"]

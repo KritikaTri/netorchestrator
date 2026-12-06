@@ -1,0 +1,12 @@
+FROM node:20 AS build
+WORKDIR /app
+ARG API_URL=http://localhost:8080
+ARG WS_URL=ws://localhost:8080/ws
+ENV REACT_APP_API_BASE_URL=$API_URL REACT_APP_WS_URL=$WS_URL CI=false
+COPY frontend/netorchestrator-dashboard/package*.json ./
+RUN npm ci --legacy-peer-deps
+COPY frontend/netorchestrator-dashboard/ ./
+RUN npm run build
+FROM nginx:alpine
+COPY --from=build /app/build /usr/share/nginx/html
+EXPOSE 80
