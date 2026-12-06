@@ -201,7 +201,7 @@ const PolicyManagement: React.FC = () => {
     setError(null);
 
     try {
-      const policyData = {
+      const policyData: Record<string, any> = {
         name: formData.name,
         type: formData.type,  // Changed from policy_type to type
         config: {
