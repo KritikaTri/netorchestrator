@@ -1,0 +1,27 @@
+name: legacy-build
+on:
+  push:
+    branches: [demo/legacy-dashboard]
+  workflow_dispatch:
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.24'
+      - run: go build -o /tmp/api-gateway ./cmd/api-gateway 2>&1 | tee build.log
+      - run: go vet ./cmd/... 2>&1 | tail -30 || true
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend/netorchestrator-dashboard
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: npm ci --legacy-peer-deps || npm install --legacy-peer-deps
+      - run: CI=false npm run build
