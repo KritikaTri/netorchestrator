@@ -17,6 +17,7 @@ export const WebSocketProvider: React.FC<{ children: ReactNode }> = ({ children 
   const [lastMessage, setLastMessage] = useState<any>(null);
 
   useEffect(() => {
+    if (process.env.REACT_APP_DEMO === 'true') { setConnected(true); return; } // demo: no backend socket
     // Initialize WebSocket connection
     const newSocket = new WebSocket(WS_URL);
 

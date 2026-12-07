@@ -1,0 +1,32 @@
+name: demo-pages
+on:
+  push:
+    branches: [demo/legacy-dashboard]
+    paths: ['frontend/**', '.github/workflows/demo-pages.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend/netorchestrator-dashboard
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: npm ci --legacy-peer-deps
+      - run: npm run build
+        env:
+          CI: 'false'
+          REACT_APP_DEMO: 'true'
+          PUBLIC_URL: /netorchestrator
+      - run: cp build/index.html build/404.html && touch build/.nojekyll
+      - uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: frontend/netorchestrator-dashboard/build
+          publish_branch: gh-pages
+          force_orphan: true

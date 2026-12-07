@@ -1,5 +1,9 @@
 import React from 'react';
-import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
+import { BrowserRouter, HashRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { DEMO_MODE } from './demo/mockAdapter';
+
+// Demo build is served from a sub-path on GitHub Pages, so it uses hash routing.
+const Router = DEMO_MODE ? HashRouter : BrowserRouter;
 import { ThemeProvider, createTheme } from '@mui/material/styles';
 import { CssBaseline, Box } from '@mui/material';
 import { AuthProvider, useAuth } from './contexts/AuthContext';

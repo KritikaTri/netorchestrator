@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
 import axios, { AxiosInstance } from 'axios';
+import { DEMO_MODE, demoAdapter } from '../demo/mockAdapter';
 
 interface User {
   id: string;
@@ -34,6 +35,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
   const api = axios.create({
     baseURL: API_BASE_URL,
     timeout: 10000,
+    ...(DEMO_MODE ? { adapter: demoAdapter } : {}),
   });
 
   // Request interceptor to add auth token
