@@ -193,6 +193,9 @@ export async function demoAdapter(config: AxiosRequestConfig): Promise<AxiosResp
     }
   }
 
+  // all nodes (used by the overview page in demo mode)
+  if (seg[0] === 'nodes' && !seg[1] && method === 'get') return reply(config, { nodes: state.nodes });
+
   // flat node/link/policy routes
   if (['nodes', 'links', 'policies'].includes(seg[0]) && seg[1]) {
     const sub = seg[0];

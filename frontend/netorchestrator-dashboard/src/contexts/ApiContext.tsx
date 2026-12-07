@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useState, useCallback, ReactNode } from 'react';
 import { useAuth } from './AuthContext';
+import { DEMO_MODE } from '../demo/mockAdapter';
 
 // Type definitions
 interface Network {
@@ -259,6 +260,11 @@ export const ApiProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
     try {
       setLoading(true);
       setError(null);
+      if (DEMO_MODE) { // demo build: real data from the in-browser API instead of the placeholder below
+        const r = await api.get('/api/v1/nodes');
+        setNodes(r.data.nodes || []);
+        return;
+      }
       
       // NOTE: Nodes endpoint not implemented yet, using mock data
       console.warn('Nodes endpoint not available, using mock data');
@@ -522,6 +528,11 @@ export const ApiProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
     try {
       setLoading(true);
       setError(null);
+      if (DEMO_MODE) {
+        const r = await api.get('/api/v1/monitoring/alerts');
+        setAlerts(r.data.alerts || []);
+        return;
+      }
       
       // NOTE: Alerts endpoint not implemented yet, using mock data
       console.warn('Alerts endpoint not available, using mock data');
