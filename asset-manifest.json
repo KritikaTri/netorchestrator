@@ -1,0 +1,15 @@
+{
+  "files": {
+    "main.css": "/netorchestrator/static/css/main.05704b27.css",
+    "main.js": "/netorchestrator/static/js/main.b4e7af8f.js",
+    "static/js/453.00c71f96.chunk.js": "/netorchestrator/static/js/453.00c71f96.chunk.js",
+    "index.html": "/netorchestrator/index.html",
+    "main.05704b27.css.map": "/netorchestrator/static/css/main.05704b27.css.map",
+    "main.b4e7af8f.js.map": "/netorchestrator/static/js/main.b4e7af8f.js.map",
+    "453.00c71f96.chunk.js.map": "/netorchestrator/static/js/453.00c71f96.chunk.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.05704b27.css",
+    "static/js/main.b4e7af8f.js"
+  ]
+}
